@@ -1,3 +1,11 @@
+---
+// Mandantenstimmen: echte Google-Bewertungen (Foto aus dem Google-Profil, sonst Initialen) (Daten: src/data/stimmen.ts) – große Zitatkarte + drei in der Liste; Link zu allen Bewertungen unter der Zitatkarte (einspaltig: unter der Liste)
+import { stimmen, initials } from '../../data/stimmen';
+import { firm } from '../../data/site';
+const [lead, ...rest] = stimmen;
+const list = rest.slice(0, 3);
+const stars = Array.from({ length: 5 });
+---
 <!-- ====================== 8 · Mandantenstimmen ====================== -->
 <section class="section">
   <div class="container">
@@ -6,12 +14,22 @@
       <h2 class="d-title">Was Unternehmer <em>über uns sagen.</em></h2></div>
     </div>
     <div class="stimmen reveal">
-      <figure class="stimme stimme--main"><span class="stimme__mark" aria-hidden="true">„</span><blockquote>[Beispieltext] Seit dem Wechsel haben wir unsere Zahlen jeden Monat im Blick – und eine Beraterin, die unsere Praxis wirklich versteht.</blockquote><figcaption><img class="stimme__av" src="/assets/img/stimmen/praxis-160.webp" alt="" width="44" height="44" loading="lazy"><span><b>Name Nachname</b><span>Fachärztin, eigene Praxis</span></span></figcaption></figure>
+      <figure class="stimme stimme--main">
+        <span class="stimme__mark" aria-hidden="true">„</span>
+        <span class="stimme__stars" role="img" aria-label="5 von 5 Sternen">{stars.map(() => <svg aria-hidden="true"><use href="#i-star-fill"/></svg>)}</span>
+        <blockquote>{lead.text.map((p) => <p>{p}</p>)}</blockquote>
+        <figcaption>{lead.img ? <img class="stimme__av" src={lead.img} alt="" width="44" height="44" loading="lazy"> : <span class="stimme__av" aria-hidden="true">{initials(lead)}</span>}<span><b>{lead.name}</b><span>{lead.role ?? 'Google-Bewertung'}</span></span></figcaption>
+      </figure>
       <div class="stimmen__list">
-        <figure class="stimme"><blockquote>„[Beispieltext] Die Umstellung vom Einzelunternehmen auf die GmbH war gut geplant und sauber begleitet. Endlich jemand, der vorausdenkt.“</blockquote><figcaption><img class="stimme__av" src="/assets/img/stimmen/shk-160.webp" alt="" width="44" height="44" loading="lazy"><span><b>Name Nachname</b><span>Geschäftsführer, SHK-Betrieb</span></span></figcaption></figure>
-        <figure class="stimme"><blockquote>„[Beispieltext] Unsere Shop-Umsätze laufen automatisch in die Buchhaltung – und trotzdem haben wir einen festen Ansprechpartner.“</blockquote><figcaption><img class="stimme__av" src="/assets/img/stimmen/onlinehandel-160.webp" alt="" width="44" height="44" loading="lazy"><span><b>Name Nachname</b><span>Gründerin, Onlinehandel</span></span></figcaption></figure>
-        <figure class="stimme"><blockquote>„[Beispieltext] Bei der Übergabe an die nächste Generation wurden wir Schritt für Schritt begleitet – fachlich und menschlich.“</blockquote><figcaption><img class="stimme__av" src="/assets/img/stimmen/nachfolge-160.webp" alt="" width="44" height="44" loading="lazy"><span><b>Name Nachname</b><span>Inhaber, Familienunternehmen</span></span></figcaption></figure>
+        {list.map((s) => (
+          <figure class="stimme">
+            <span class="stimme__stars" role="img" aria-label="5 von 5 Sternen">{stars.map(() => <svg aria-hidden="true"><use href="#i-star-fill"/></svg>)}</span>
+            <blockquote>{s.text.map((p, i) => <p>{i === 0 && '„'}{p}{i === s.text.length - 1 && '“'}</p>)}</blockquote>
+            <figcaption>{s.img ? <img class="stimme__av" src={s.img} alt="" width="44" height="44" loading="lazy"> : <span class="stimme__av" aria-hidden="true">{initials(s)}</span>}<span><b>{s.name}</b><span>{s.role ?? 'Google-Bewertung'}</span></span></figcaption>
+          </figure>
+        ))}
       </div>
+      <a class="link-arrow stimmen__more" href={firm.maps} target="_blank" rel="noopener"><span>Alle Bewertungen auf Google</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>

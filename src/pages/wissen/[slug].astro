@@ -36,7 +36,8 @@ const article = {
 ---
 <Base title={`${p.title} | Leiblein + Kollegen`} description={p.excerpt} jsonLd={[article]}>
 
-<section class="section section--paper pg-hero has-crumbs">
+<!-- Artikel auf Weiß (ruhiger zum Lesen), „Weitere Beiträge“ danach auf Fresh mit 20-%-Karten -->
+<section class="section pg-hero has-crumbs">
   <CrumbBar items={[{ label: 'Wissen', href: url.wissen }, { label: p.title }]} />
   <div class="container art">
     <article class="art__main">
@@ -78,7 +79,7 @@ const article = {
   </div>
 </section>
 
-<section class="section">
+<section class="section section--paper">
   <div class="container">
     <SectionHead eyebrow="Weiterlesen" title="Weitere <em>Beiträge.</em>" start />
     <div class="pgrid pgrid--slider reveal">{more.map((x) => <PostCard p={x} />)}</div>

@@ -6,9 +6,13 @@ Alle Regeln der Website an einer Stelle. Die Werte stehen als CSS-Variablen im `
 
 - Abstände zwischen Elementen nur über `gap`, nie über `margin`.
 - Schrift Brix Sans, nur die Stärken 300 / 500 / 700. Größen nur über `--t-*`.
-- Farben nur über die Variablen unten. Alle Linien und Rahmen 10 %.
-- Ecken gerade (Radius 0). Die abgeschrägte Ecke (20px, `clip-path`) ist ein **Akzent** – nur für Buttons und einzelne hervorgehobene Elemente pro Seite (z. B. Kontaktkarte, Anfrage-Formular, aktiver Ablauf-Schritt), nie auf allen Karten, sonst verliert sie ihre Wirkung.
-- Seitenkopf mit Foto immer wie die Startseite (`hero-d`: Foto rechts randlos mit weichem Übergang); ohne Foto einfacher Kopf auf Fresh-10.
+- Farben nur über die Variablen unten. Alle Linien und Rahmen 10 %. Alle Linien 1px (nur Button-Rahmen 2px).
+- Ecken überall gerade (Radius 0, keine abgeschrägten Ecken, kein Falz-Effekt). Kundenwunsch 12/2026: Look näher an der bisherigen Kanzlei-Website, ruhige Vollflächen.
+- Seitenkopf mit Foto immer wie die Startseite (`hero-d`: Foto rechts randlos mit weichem Übergang); ohne Foto einfacher Kopf auf Weiß.
+- Keine Lichtflecken/Glows auf Hintergründen. Flächen nur in Vollfarbe: Weiß, Fresh, Solid, Rot.
+- Karten auf Fresh-Sektionen (Branchen, Wissen-Beiträge auf Startseite und Wissen-Seiten, Ablauf Schritt 1, große Zitatkarte der Teamstimmen): 20 % Weiß (`--white-20`), Akzente darin Solid statt Rot.
+- Mandantenstimmen: echte Google-Bewertungen aus `src/data/stimmen.ts` (Text unverändert), 5 Sterne (`i-star-fill`, Rot), Profilbild aus Google (88×88, feine Kreislinie), sonst Initialen, Link „Alle Bewertungen auf Google“.
+- Button-Hover ohne Flackern: Roll-Kopien haben feste Farben (`--t0` Ruhe, `--t1` Hover), nur die Fläche blendet.
 - Icons: Strichstärke 1,5 px, enger viewBox; jedes Icon liegt zusätzlich als Datei in `public/assets/icons/*.svg`.
 - Text wird nie abgeschnitten: Masken und `overflow` dürfen keine Buchstaben beschneiden.
 
@@ -19,7 +23,7 @@ Alle Regeln der Website an einer Stelle. Die Werte stehen als CSS-Variablen im `
 | `--solid` | #231e3c | Text, dunkle Flächen |
 | `--red` | #e65f5a | Akzente, Hauptbutton |
 | `--fresh` | #96d2e1 | Akzente, Buttons auf dunkel |
-| `--fresh-10` | #eef8fa | helle Sektionen, Bild-Platzhalter |
+
 | `--white` | #ffffff | Hintergrund, Karten |
 
 **Transparenzen auf hell (Solid Blue):**
@@ -43,7 +47,7 @@ Alle Regeln der Website an einer Stelle. Die Werte stehen als CSS-Variablen im `
 | `--line-dark` | 10 % | Linien auf dunkel |
 | `--white-4` | 4 % | Karten auf dunkel (Leistungen) |
 
-Schatten: `--shadow-soft` (Cookie-Hinweis, Menü), `--shadow-rail` (Kontaktleiste rechts). Dekorative Lichtflecken und Verläufe auf Fotos sind eigene Gradienten und gehören nicht zur Palette.
+Schatten: `--shadow-soft` (Cookie-Hinweis, Menü), `--shadow-rail` (Kontaktleiste rechts). Helle Sektionen (`section--paper`, `section--light`) sind Vollfläche Fresh. Rot hat dort zu wenig Kontrast, deshalb übernimmt Solid die Akzentrolle (`--red` wird in diesen Sektionen auf Solid gesetzt, Hauptbutton Solid mit weißer Schrift). Eigene Flächen darin (weiße Karten, Formular, roter Abschluss-CTA) bekommen Rot zurück (`--friendly-red`). Fresh-Flächen auf Fresh-Sektionen werden weiß (Schritt 1, Zitat, FAQ-Karte, Rechtliches).
 
 ## Typografie
 
@@ -51,7 +55,7 @@ Schatten: `--shadow-soft` (Cookie-Hinweis, Menü), `--shadow-rail` (Kontaktleist
 |---|---|---|
 | `--t-caps` | 12/18 · 700 · Versalien, Sperrung 2px | Überzeilen, Tags, Labels, Footer-Überschriften |
 
-Überzeilen-Plus: gezeichnet (kein Schriftzeichen), 8×8 = Versalhöhe, Strich 2px, sitzt in der 18er-Zeile bei 4–12 bündig mit den Buchstaben; Farbe über `color` des `::before`.
+Überzeilen-Plus: gezeichnet (kein Schriftzeichen), 8×8 = Versalhöhe, Strich 2px, sitzt in der 18er-Zeile bei 4–12 bündig mit den Buchstaben. Überzeile **einfarbig**: Plus = Textfarbe (`--eyebrow`, Standard Solid; auf Dunkel Fresh, auf Rot Solid). Eine andere Farbe nur für das Akzentwort im Titel (`<em>`).
 | `--t-small` | 14/20 | Kleiner Text, Bildunterschriften, Info-Leiste |
 | `--t-nav` | 15/24 | Footer, Inhaltsverzeichnis der Rechtsseiten |
 | `--t-body` | 16/26 · 300 | Fließtext |
@@ -112,7 +116,7 @@ Schreibweise immer auf diesen Grenzen: `@media (max-width: 1023px)`, `@media (mi
 </div>
 ```
 
-**Buttons** (Höhe 50, klein 40; `--t-ui`, immer Großbuchstaben, Ecke rechts oben abgeschrägt)
+**Buttons** (Höhe 50, klein 40; `--t-ui`, immer Großbuchstaben, gerade Ecken, Rahmen 2px). Wie auf der bisherigen Kanzlei-Website: gefüllt, Rahmen in der Füllfarbe; Hover = Füllung weg, nur Kontur. Kontur-Buttons (`btn--line`, `btn--white`): Hover nur Farbwechsel nach Rot. Header-Button: Fresh, Hover rote Kontur. Farben nur über `--bc` (Rahmen/Fläche), `--bt` (Text), `--bh` (Hover-Farbe der Kontur-Buttons).
 
 ```html
 <a class="btn btn--primary" href="/anfrage/">Erstgespräch anfragen <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a>
@@ -142,9 +146,9 @@ Komponenten in `src/components/page/`, Styles im Abschnitt „Unterseiten“ von
 |---|---|
 | `PageHero` | Seitenkopf: Brotkrumen, Überzeile, H1 (`<em>` = rot), Einleitung, optional Hinweiszeile (rote Linie), Buttons, Bild. Ohne `img` einspaltig. |
 | `SectionHead` | Sektionskopf (`d-head`), `start` = linksbündig. |
-| `FaqBlock` | FAQ wie auf der Startseite mit eigenen Fragen; strukturierte Daten über `faqJsonLd()` aus `src/data/faqJsonLd.ts`. |
+| `FaqBlock` | FAQ wie auf der Startseite mit eigenen Fragen; strukturierte Daten über `faqJsonLd()` aus `src/data/faqJsonLd.ts`. Akkordeon: immer nur eine Frage offen – öffnen schließt die anderen (weich animiert, `main.js`); erste Frage beim Laden offen. |
 | `PostCard` | Beitragskarte; ohne Bild heller Platzhalter. |
-| `.tg` / `.tg__item` | Kartenraster 3 Spalten (`.tg--4`, `.tg--2`); mit `.tg__num` (rote Nummer) oder Icon; als `<a>` mit Hover rot. Auf weißen Sektionen automatisch Fresh-10-Karten. |
+| `.tg` / `.tg__item` | Kartenraster 3 Spalten (`.tg--4`, `.tg--2`); mit `.tg__num` (rote Nummer) oder Icon; als `<a>` mit Hover rot. |
 | `.split` | Zweispaltig: Kopf links (5/12), Inhalt rechts (7/12). |
 | `.plus-list` | Liste mit rotem „+“ (`.plus-list--2` zweispaltig). |
 | `.expert` | Porträt + Text (Ansprechpartner/in). |
@@ -165,7 +169,7 @@ Wie Startseite: Überzeile sofort (`e-up`), Titel zeilenweise per Skript; Untert
 `PageHero` mit `frame` + `note` + `team`, danach `<Vertrauen band={false} />`:
 - Text | Foto: ab 1280 50/50, 1024–1279 7:5 (Buttons in einer Zeile), ≤1023 untereinander, Text mittig.
 - Unter der Einleitung (max. 540) die rote Linie (`note`) mit der Zielgruppe, danach Buttons, danach Team-Zeile (`.team-row--light`: Avatare + „Rund 20 Fachkräfte · über 20 Jahre Erfahrung · 100 % digital“, wie Kanzlei-Block der Startseite). Auf Handys (≤767) stehen die Avatare über dem Text, beides mittig.
-- Foto bleibt in der Spalte (Inhaltskante), abgeschrägte Ecke 30, ab 1024 so hoch wie der Text, mindestens 420 (`--ph-min`); blendet ein und setzt sich aus leichtem Zoom; dahinter oben links „+“-Raster, links unten rotes Glühen wie Startseite. ≤1023: Foto 3:2 unter dem Text, mit Ecke.
+- Foto bleibt in der Spalte (Inhaltskante), gerade Ecken, ab 1024 so hoch wie der Text, mindestens 420 (`--ph-min`); blendet ein und setzt sich aus leichtem Zoom; dahinter oben links „+“-Raster, links unten rotes Glühen wie Startseite. ≤1023: Foto 3:2 unter dem Text, mit Ecke.
 - Abstände wie Startseite: Kopf + Einleitung (`.pg-hero__intro`, 20) → Hinweis → Buttons → Team je 30; unten normaler Sektionsabstand, danach Vertrauensleiste.
 
 Reihenfolge Leistungsseite (Briefing): Kopf → Vertrauensleiste → Überblick + Vorteile → Leistungsumfang (dunkel) → Warum wir (`.why-person`, weiße Sektion, Namensschild Fresh 10: links Kopf + vier Gründe 2×2 mit Begriff `--t-h3` (Handy `--t-h4`) – DATEV, 20+, 1:1, 100 %; rechts Porträt mit Namensschild wie Kanzlei-Block, Höhe = Textspalte, mind. 420) → Ablauf → FAQ → Abschluss.
@@ -191,7 +195,7 @@ Komponente `src/components/page/Crumbs.astro` (inkl. strukturierte Daten `Breadc
 - Header der Unterseiten (`.header--sub`): unten 1px-Linie (`--line`) auf Inhaltsbreite, solange er nicht fixiert ist; fixiert übernimmt die volle Linie des Glas-Hintergrunds.
 - Abstand Brotkrumen → Inhalt (`--crumb-gap`): 60 ab 1536, sonst 40.
 - Eigene Leiste direkt unter dem Header (`CrumbBar`, 20 unter seiner Linie), unabhängig vom Seitenkopf darunter – wie bei Ahlhoff. Auf allen Breiten linksbündig an der Inhaltskante (auch wenn der Seitenkopf darunter zentriert ist). Lange Pfade brechen um und schieben den Inhalt nach unten (nie überdecken).
-- Abschluss-CTA übernimmt den Hintergrund der Sektion davor (nach Fresh-10 also Fresh-10) – kein weißer Streifen dazwischen.
+- Abschluss-CTA übernimmt den Hintergrund der Sektion davor  – kein weißer Streifen dazwischen.
 - Stil: `--t-small`, Links Solid 60 % (Hover Rot), Trenner = kleiner roter Pfeil (›), aktuelle Seite Solid, 500.
 - Fließtext (inline): der Pfeil hängt am vorherigen Glied, ein langer Titel läuft in derselben Zeile weiter und bricht normal um.
 - Letztes Glied = Name der Seite aus dem Menü; bei Beiträgen der Titel.
@@ -200,14 +204,15 @@ Komponente `src/components/page/Crumbs.astro` (inkl. strukturierte Daten `Breadc
 ## Wissen-Übersicht
 
 - Aufbau `.wlist` (gap `--g4` = 60, ab ≤1279 40): Kopf → Kasten `.wlist__box` (Themen + Beiträge, gap 20) → Seitennavigation. Keine Außen-/Innenabstände als Ersatz für gap.
-- Themen (`.wbar`): Reiter auf einer Linie (1px `--line`), Abstand 30 (Handy 20), Innenabstand oben 0 / unten 10, Text Solid 60 / 500; aktiver Reiter Solid 700 mit roter 1px-Linie (wie Menü), Hover: Linie wächst von links ein wie im Menü (`scaleX`, Ursprung links, .25s). Anzahl als kleine rote Zahl (`--t-caps`, 700) hinter dem Namen. Handy: eine Zeile zum Wischen, läuft wie die Slider bis an beide Bildschirmränder (`--bleed`), kein Verlauf; die Linie bleibt auf Inhaltsbreite.
+- Themen (`.wbar`): Reiter auf einer Linie (1px `--line`), Abstand 30 (Handy 20), Innenabstand oben 0 / unten 10, Text Solid 60 / 500; aktiver Reiter Solid 700 mit roter 1px-Linie auf der Linie, Hover: Linie wächst von links ein wie im Menü (`scaleX`, Ursprung links, .25s). Anzahl als kleine rote Zahl (`--t-caps`, 700) hinter dem Namen. Handy: eine Zeile zum Wischen, läuft wie die Slider bis an beide Bildschirmränder (`--bleed`), kein Verlauf; die Linie bleibt auf Inhaltsbreite.
 - Seitennavigation (`.pager`): Zahlen 01/02/03 ohne Rahmen (Solid 40, 700), aktive Seite Solid mit roter 1px-Linie (Innenabstand oben 0 / unten 5 – Linie nah an der Zahl; „Zurück / Weiter“ gleich hoch: Zeilenhöhe 26 + unten 5); außen „Zurück / Weiter“ (`--t-small`, 700, Pfeil weicht beim Hover nach außen). Abstand 30 (Handy 20). Keine Buttons, keine abgeschrägten Ecken.
 
 ## Beitrag (Wissen-Artikel)
 
-- Beitragsbild mit abgeschrägter Ecke 30 (Handy 20) – nur im Einzelbeitrag, nicht in den Karten der Übersicht.
+- Beitragsbild mit geraden Ecken.
 - Titel (H1) `--t-art`: 44/46, bis 1279 36/38, bis 767 30/32 (Zeilenhöhe = Größe + 2) – eine Stufe unter H2, weil Beitragstitel lang sind.
-- Text in Abschnitten: jede H2 beginnt einen eigenen weißen Kasten (`.art__sec`, Innenabstand 40 / Handy 20), Kästen mit Abstand 20 auf Fresh 10. Einleitung vor der ersten H2 gehört zum ersten Kasten.
+- Rechtsseiten (Impressum, Datenschutz, Barrierefreiheit) auf Weiß wie die Artikelseite: Fließtext ohne Kasten, Inhaltsverzeichnis als Fresh-Karte (Akzent Solid), weiße Karten mit feiner Linie 10 % (`--line`), Fresh-Karten ohne Linie.
+- Artikelseite auf Weiß (Kopf, Text, Seitenleiste); „Weitere Beiträge“ danach auf Fresh mit 20-%-Karten. Text in Abschnitten: jede H2 beginnt einen Abschnitt (`.art__sec`, ohne Kasten), Abstand zwischen Abschnitten und CTA-Boxen `--g3` (40 / 30 / 20). Einleitung vor der ersten H2 gehört zum ersten Abschnitt.
 - Listen: Punkte mit dünnem rotem Haken (1,5px, Maske 16px, Zeilenmitte). Ein Punkt mit Unterliste ist nur eine fette Überschrift ohne Zeichen – kein Plus im Fließtext.
 - Zwei Ansprech-CTAs zwischen den Kästen (wie Ahlhoff): groß `.art-cta--big` (Foto-Spalte links 240/200 + dunkler Kasten rechts, Abstand 20, beide gleich hoch; Handy: Foto 260 darunter) nach dem ersten Abschnitt; kurz `.art-cta` (dunkle Leiste; Titel beider CTAs H3, Handy H4, Text Fließtext) nach Abschnitt ⌊n/2⌋+1, bei 2 Abschnitten am Ende. Kasten ohne abgeschrägte Ecke.
 - Beitragsbilder aus den Originalen (`~/Desktop/photo`) in 800/1200/1600 (WebP) + 800/1600 (JPG), immer mit `srcset`/`sizes`.
@@ -220,7 +225,7 @@ Karten-Slider (Startseite „Wissen“, `.pgrid--slider` im Beitrag) laufen bis 
 - Seitenkopf wie Leistungsseiten: `PageHero frame team` (+ `note`), danach `Vertrauen band={false}` – auf Kanzlei, Karriere, Ausbildung, Duales Studium, Kontakt.
 - Gründerprofile: dunkle Sektion `.founders-p` (gap 120, ≤1023: 60) mit zwei `.kanzlei`-Blöcken (Text + `founders-d--one`); das zweite Profil `.kanzlei--flip` (Porträt links ab 1024). Werdegang und Qualifikationen als `kanzlei-values` mit Überschrift.
 - Einzelporträt `founders-d--one` (Kanzlei-Gründer, „Warum wir“, Expertin) unter 1024: Fotorahmen über die volle Spaltenbreite, 3:2 (768–1023) bzw. 1:1 (Handy), Person freigestellt unten mittig (`object-fit: contain`), Fresh-Fläche mit Kreuzmuster füllt die Seiten. Eine Regel für alle Seiten.
-- Teamraster `.tgrid`: 4 Spalten (≤1023: 2), gap 40/20; Karte `.tm` = Porträt 1:1 freigestellt auf Fresh mit Plus-Raster, Ecke 20 abgeschrägt, darunter Name (H5), Rolle (small), Zitat (muted); Abstände nur über gap. Einblendung gestaffelt.
+- Teamraster `.tgrid`: 4 Spalten (≤1023: 2), gap 40/20; Karte `.tm` = Porträt 1:1 freigestellt auf Fresh mit Plus-Raster, darunter Name (H5), Rolle (small), Zitat (muted); Abstände nur über gap. Einblendung gestaffelt.
 - Partner/Standort: `split` + `ctab`.
 - FAQ auf Karriereseiten: `FaqBlock light mail={careerContact.email}` (Du-Ansprache, E-Mail an Irina Leiblein).
 - Reihenfolge der Hintergründe: nie zwei gleiche Sektionen hintereinander; vor `Abschluss` weiß oder hellblau.
@@ -259,5 +264,10 @@ Regeln für neue Seiten:
 ## Formulare: Prüfung, Fehlermeldung, Auswahlfeld
 - Keine Browser-Hinweise (`novalidate`): Prüfung in `main.js` (`formCheck`), Meldung über `FormError.astro` direkt über dem Absende-Button – rotes Quadrat mit weißem „!“ + Text in Rot (14/500). Auf der roten Kontaktkarte (`.form-card`) Quadrat und Text Solid Blue.
 - Texte: „Bitte füllen Sie alle Pflichtfelder aus.“ · „Bitte geben Sie eine gültige E-Mail-Adresse ein.“ · „Bitte stimmen Sie der Datenschutzerklärung zu.“ · im Anfrage-Formular zusätzlich „Bitte wählen Sie eine Antwort aus.“ Der Cursor springt ins erste fehlerhafte Feld.
-- Auswahlfeld nie als Browser-`<select>`, sondern `Select.astro`: Feld wie die Eingabefelder, Chevron 8 px wie im Menü, Liste wie das Untermenü (weiß, abgeschrägte Ecke mit Linie, Schatten), gewählter Eintrag mit rotem „+“.
+- Auswahlfeld nie als Browser-`<select>`, sondern `Select.astro`: Feld wie die Eingabefelder, Chevron 8 px wie im Menü, Liste wie das Untermenü (weiß, Linie, Schatten), gewählter Eintrag mit rotem „+“.
 - Anfrage-Formular: Antworten 16/22, Kästchen → Text 20, gewählte Antwort nur rote Rahmenlinie (kein Hintergrund); „Weiter“ immer rechts, „Zurück“ wie in Beiträgen (`link-arrow art__back`); Pflichtfeld-Hinweis unter den Buttons, getrennt durch eine eigene Linie (`.qf__sep`); Telefon unter den Schritten groß (`.anf__tel--big`); am Telefon Formular direkt nach dem Kopf, ohne feste CTA-Leiste.
+
+
+## Hover und Hervorhebung (Startseite)
+
+Leistungen, „Das Plus“ und Ablauf verhalten sich gleich: **Hover** = rote Linie 1px fährt oben ein (liegt genau auf der Trennlinie). **Hervorhebung** (Beratung, 20+, Schritt 1) ist davon klar getrennt: ruhige Fresh-Fläche ohne Bewegung.

@@ -62,15 +62,35 @@ addEventListener('scroll', () => { window.lkScrolled = true; }, { passive: true,
     }
     return false;
   };
+  // Kontaktleiste rechts: liegt sie über einer Fresh-Fläche, wird sie weiß (sonst verschwimmt Fresh auf Fresh)
+  const rail = document.querySelector('.rail');
+  const bgOf = (el) => {
+    for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
+      const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+      if (m && (m[3] === undefined || +m[3] > .5)) return m;
+    }
+    return null;
+  };
+  const checkRail = () => {
+    if (!rail || !rail.offsetWidth) return;
+    const r = rail.getBoundingClientRect();
+    const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !e.closest('.rail, .cookie, .mobile-nav') && !(header && header.contains(e)));
+    const c = under && bgOf(under);
+    rail.classList.toggle('rail--on-fresh', !!c && +c[0] === 150 && +c[1] === 210 && +c[2] === 225);
+  };
   let tick = false;
   const checkDark = () => {
     tick = false;
+    checkRail();
     if (!header) return;
     const y = Math.round(header.getBoundingClientRect().bottom) + 1;
     const under = document.elementsFromPoint(innerWidth / 2, y).find((e) => !header.contains(e) && !e.closest('.mobile-nav, .rail, .cookie'));
     // maßgeblich ist der Hintergrund der Sektion (nicht helle Karten darin)
     const sec = under && under.closest('section, footer, .footer');
     header.classList.toggle('on-dark', !!sec && isDark(sec));
+    // über Fresh-Flächen: Header-Button (sonst Fresh) wird Solid, damit er nicht verschwindet
+    const hc = under && bgOf(under);
+    header.classList.toggle('on-fresh', !!hc && +hc[0] === 150 && +hc[1] === 210 && +hc[2] === 225);
   };
   const queueDark = () => { if (!tick) { tick = true; requestAnimationFrame(checkDark); } };
   window.addEventListener('scroll', queueDark, { passive: true });
@@ -442,28 +462,33 @@ document.querySelectorAll('.btn').forEach((b) => {
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(snap, 150); });
 })();
 
-// FAQ und Mobilmenü: Akkordeon weich auf- und zuklappen
+// FAQ und Mobilmenü: Akkordeon weich auf- und zuklappen; im FAQ ist immer nur eine Frage offen (öffnen schließt die anderen)
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.faq details, .mobile-nav details').forEach((d) => {
+  const anims = new WeakMap();
+  const toggle = (d, opening) => {
     const s = d.querySelector('summary');
-    let anim = null;
-    s.addEventListener('click', (e) => {
-      if (reduce) return;
+    if (reduce) { d.open = opening; return; }
+    const prev = anims.get(d); if (prev) prev.cancel();
+    const from = d.offsetHeight;
+    if (opening) d.open = true; else d.classList.add('is-closing');
+    const to = opening ? d.scrollHeight : s.offsetHeight + parseFloat(getComputedStyle(d).borderBottomWidth);
+    const a = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: opening ? 450 : 350, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    anims.set(d, a);
+    a.onfinish = () => {
+      if (!opening) d.open = false;
+      d.classList.remove('is-closing');
+      if (anims.get(d) === a) anims.delete(d);
+    };
+    a.oncancel = () => { d.classList.remove('is-closing'); if (anims.get(d) === a) anims.delete(d); };
+  };
+  document.querySelectorAll('.faq details, .mobile-nav details').forEach((d) => {
+    d.querySelector('summary').addEventListener('click', (e) => {
       e.preventDefault();
-      if (anim) anim.cancel();
-      const from = d.offsetHeight;
-      const opening = !d.open;
-      if (opening) d.open = true; else d.classList.add('is-closing');
-      const to = opening ? d.scrollHeight : s.offsetHeight + parseFloat(getComputedStyle(d).borderBottomWidth);
-      const a = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: opening ? 450 : 350, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      anim = a;
-      a.onfinish = () => {
-        if (!opening) d.open = false;
-        d.classList.remove('is-closing');
-        if (anim === a) anim = null;
-      };
-      a.oncancel = () => { if (anim === a) anim = null; };
+      const opening = !d.open || d.classList.contains('is-closing');
+      const faq = d.closest('.faq');
+      if (opening && faq) faq.querySelectorAll('details[open]').forEach((o) => { if (o !== d && !o.classList.contains('is-closing')) toggle(o, false); });
+      toggle(d, opening);
     });
   });
 })();
