@@ -44,7 +44,7 @@ body { background: var(--white); }
 .section--light:has(.plus-d), #kanzlei,
 :is(.section--paper, .section--light) :is(.form-card, .final-d, .career-d, .ind-card--feature, .job, .qf, .legal-card:not(.legal-card--fresh), .legal-text, .karte__card, .dropdown, .faq-d__card, .art-cta) { --red: var(--friendly-red); --on-red: var(--solid); }
 /* Fresh-Flächen auf Fresh-Sektionen → Weiß (Hervorhebung bleibt sichtbar) */
-:is(.section--paper, .section--light) :is(.faq-d__card, .legal-card--fresh, .legal-note, .legal-address, .legal-toc, .karte, .pcard__img, .stimme__av, .faq-d__av) { background: var(--white); }
+:is(.section--paper, .section--light) :is(.faq-d__card, .legal-card--fresh, .legal-note, .legal-address, .legal-toc, .karte, .pcard__img, .stimme__av) { background: var(--white); }
 :is(.section--paper, .section--light) .legal-card--fresh { border-color: var(--white); }
 :is(.section--paper, .section--light) .legal-card :is(.legal-note, .legal-address) { background: var(--fresh); } /* in weißer Karte wieder Fresh */
 :is(.section--paper, .section--light) .ph--light { background-color: var(--white) !important; }
@@ -1691,7 +1691,8 @@ html.lk-instant main :is(.d-head.reveal > p, .d-headrow.reveal > .lead, .d-headr
 }
 /* FAQ: Kontaktkarte (hell, Notch, rundes Foto) */
 .faq-d__card { display: flex; align-items: flex-start; gap: var(--sp-20); padding: var(--sp-30); border: 0; background: var(--fresh); }
-.faq-d__av { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--fresh); }
+.faq-d__av { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--white); }
+:is(.section--paper, .section--light) .faq-d__card .faq-d__av { background: var(--fresh); }
 .faq-d__t { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-10); }
 .faq-d__t b { display: block; font-size: var(--t-h6); line-height: var(--t-h6-lh); font-weight: 700; }
 .faq-d__t span:not(.link-arrow span) { display: block; font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--solid-60); }
@@ -2206,7 +2207,7 @@ button:disabled { cursor: default; }
 button.btn { font-family: var(--font); }
 .mobile-nav details a.mobile-nav__all { font-weight: 700; }
 /* Runde Avatare: hellblauer Grund, damit freigestellte Porträts als Kreis erkennbar sind */
-.stimme__av, .askcard__who img, .faq-d__av { background: var(--fresh); }
+.stimme__av, .askcard__who img { background: var(--fresh); }
 /* Abschluss-CTA übernimmt den Hintergrund der Sektion davor – kein weißer Streifen */
 /* Menü „Leistungen“: Trennlinie über volle Breite, darunter „Alle Leistungen“ als Pfeil-Link */
 .dropdown.dropdown--all { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--sp-60); row-gap: var(--sp-20); }
