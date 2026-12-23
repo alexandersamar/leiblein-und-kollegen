@@ -1698,7 +1698,7 @@ html.lk-instant main :is(.d-head.reveal > p, .d-headrow.reveal > .lead, .d-headr
 .faq-d__t span:not(.link-arrow span) { display: block; font-size: var(--t-small); line-height: var(--t-small-lh); color: var(--solid-60); }
 .faq-d__card a { color: var(--solid); text-decoration: none; }
 .faq-d__tel { display: inline-flex; align-items: center; gap: var(--sp-10); font-size: 18px !important; line-height: 26px; font-weight: 700; transition: color .3s var(--ease); }
-.faq-d__tel .icon { position: relative; top: -1px; width: 18px; height: 18px; color: var(--red); }
+.faq-d__tel .icon { position: relative; top: -1px; width: 18px; height: 18px; }
 .faq-d__tel:hover .icon, .faq-d__tel:focus-visible .icon { animation: phone-ring .6s ease-in-out; }
 .faq-d__tel:hover { color: var(--red); }
 .faq-d__card .link-arrow { font-size: var(--t-small); line-height: var(--t-small-lh); }
