@@ -559,11 +559,25 @@ a.hiring__link .icon { width: 12px; height: 12px; }
 /* Hero: Button-Zeile über die volle Breite des Inhaltsblocks */
 .hero-d .btn-row { align-self: stretch; }
 .hero-d { padding-top: calc(round(calc(var(--vs) * var(--sp-120)), 1px) + 61px); }
-/* Hero-Foto (echte Aufnahme der Kanzlei): Personen rechts, Laptop im Übergang; Ausschnitt etwas nach rechts */
+/* Hero-Foto (Komposition aus Figma, 1267×791 bei 1920 = exakt): Personen links/Mitte, Monitor rechts; Ausschnitt je Breite so, dass beide Personen frei vom Text stehen */
 .hero-d__img picture { position: absolute; inset: 0; }
-.hero-d__img .ph img { object-position: 70% 35%; }
+.hero-d__img .ph img { object-position: 50% 50%; }
+.hero-d .hero-d__img .ph.ph { background: var(--white) !important; }
 @media (min-width: 1280px) and (max-width: 1535px) {
   .hero-d__img { left: 490px; }
+}
+/* 1024–1535: Fläche ist zu hoch fürs Querformat → Foto kleiner, unten rechts, Monitor-Rand (14 %) abgeschnitten,
+   Breite so, dass die linke Person erst nach dem Text beginnt (Textende ≈ 50vw − 30/40px); links + oben weich ins Weiß */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .hero-d__img { left: 0 !important; container-type: size; }
+  .hero-d__img picture { inset: auto 0 0 auto; width: min(69vw + 41px, 137.8cqh); aspect-ratio: 1.378;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 16%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 16%); mask-composite: intersect; }
+  .hero-d__img .ph img { object-position: 0% 100%; }
+  .hero-d__img::after { content: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-d__img picture { width: min(69vw + 55px, 137.8cqh); }
 }
 @media (max-width: 1279px) {
   :root { --t-display: 60px; --t-display-lh: 57px; }
@@ -581,7 +595,7 @@ a.hiring__link .icon { width: 12px; height: 12px; }
   .hero-d__img { position: relative; order: 2; }
   .hero-d { container-type: inline-size; }
   .hero-d__img { height: 675px; }
-  .hero-d__img .ph img { object-position: 68% 62%; }
+  .hero-d__img .ph img { object-position: 62% 50%; }
   .hero-d__img { left: 0 !important; inset: auto !important; }
   .hero-d__img::after { background: linear-gradient(180deg, var(--white) 0%, rgba(255,255,255,0) 20%); }
 }
