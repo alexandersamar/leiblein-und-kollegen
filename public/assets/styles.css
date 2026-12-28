@@ -641,11 +641,11 @@ a.hiring__link .icon { width: 12px; height: 12px; }
 .seals-d__datev b { font: 700 var(--t-ui)/var(--t-ui-lh) var(--font); color: var(--solid); }
 .seals-d__marquee { position: relative; overflow: hidden; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); }
 .seals-d__track { display: flex; width: max-content; animation: seals-loop 60s linear infinite; }
-.seals-d__half { display: flex; align-items: center; gap: var(--sp-30); padding-right: var(--sp-30); flex: none; }
-.seals-d__item { display: flex; align-items: baseline; gap: var(--sp-10); white-space: nowrap; }
-.seals-d__item b { font: 500 var(--t-small)/var(--t-small-lh) var(--font); }
-.seals-d__item span { font: 300 var(--t-small)/var(--t-small-lh) var(--font); color: var(--muted); }
-.seals-d__half > i { font: 300 20px/20px var(--font); font-style: normal; color: var(--red); }
+.seals-d__half { display: flex; align-items: center; gap: var(--sp-60); padding-right: var(--sp-60); flex: none; }
+/* Logos der Kammer/Verbände: grau, beim Hover farbig (Laufband pausiert dabei); --h je Logo = optisch gleiche Größe */
+.seals-d__half img { flex: none; width: auto; height: var(--h, 44px); filter: grayscale(1); opacity: .6; transition: filter .3s var(--ease), opacity .3s var(--ease); }
+.seals-d__half img:hover { filter: none; opacity: 1; }
+@media (max-width: 767px) { .seals-d__half { gap: var(--sp-40); padding-right: var(--sp-40); } .seals-d__half img { height: calc(var(--h, 44px) * .82); } }
 .seals-d__marquee:hover .seals-d__track { animation-play-state: paused; }
 @media (max-width: 1279px) {
   .seals-d ul { row-gap: var(--sp-20); }
@@ -1125,7 +1125,7 @@ img.stimme__av { outline: 1px solid var(--line); outline-offset: -1px; } /* hell
 /* Link „Alle Bewertungen“: zweispaltig direkt unter der Zitatkarte (Abstand 20), Liste rechts über beide Zeilen;
    einspaltig (≤1023) ans Ende: Karte →30→ Liste →20→ Link (Zeilenabstand 10 + Leerzeilen 10 / 0, nur über gap) */
 .stimmen:has(.stimmen__more) { grid-template-areas: "main list" "more list"; grid-template-rows: auto 1fr; row-gap: var(--sp-20); }
-.stimmen > .stimme--main { grid-area: main; }
+.stimmen:has(.stimmen__more) > .stimme--main { grid-area: main; }
 .stimmen:has(.stimmen__more) > .stimmen__list { grid-area: list; }
 .stimmen__more { grid-area: more; justify-self: start; align-self: start; }
 @media (max-width: 1023px) {

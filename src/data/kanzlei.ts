@@ -67,7 +67,6 @@ export const members = [
   { name: 'Tim Nguyen', role: 'Steuerfachwirt', img: 'tim-nguyen', quote: 'Aufgaben werden bei uns auf alle Schultern verteilt – stressige Zeiten bewältigen wir gemeinsam.' },
   { name: 'Aleyna Durukan', role: 'Steuerfachangestellte', img: 'aleyna-durukan', quote: 'Effektive Steuerberatung beginnt mit einer starken Zusammenarbeit zwischen unserer Kanzlei und unseren Mandanten.' },
   { name: 'Michelle Raab', role: 'Auszubildende zur Steuerfachangestellten', img: 'michelle-raab', quote: 'Egal, welche Herausforderung ich habe – es ist immer jemand da, der hilft.' },
-  { name: 'Alper Öztürk', role: 'Steuerfachangestellter', img: 'alper-oeztuerk', quote: 'Bei einem so netten Team ist für mich jeder Tag ein Highlight.' },
   { name: 'Anneliese Hasenstab', role: 'Steuerfachangestellte', img: 'anneliese-hasenstab', quote: 'Fairness ist bei uns der Schlüssel. Auch wenn es um persönliche Belange geht.' },
   { name: 'Emely Großmann', role: 'Auszubildende zur Steuerfachangestellten', img: 'emely-grossmann', quote: 'Bei Fragen und Problemen unterstützen wir uns gegenseitig. Es herrscht immer ein freundliches Miteinander.' },
   { name: 'Antonia Apruzzese', role: 'Kauffrau für Büromanagement', img: 'antonia-apruzzese', quote: 'Bei Leiblein + Kollegen erlebt man die perfekte Symbiose aus digitaler Steuerberatung und einem zukunftsorientierten Team.' },

@@ -5,7 +5,6 @@ export const team = [
   { name: 'Michelle Raab', role: 'Auszubildende zur Steuerfachangestellten', img: 'michelle-raab', quote: 'Egal, welche Herausforderung ich habe – es ist immer jemand da, der hilft.' },
   { name: 'Nikolas Schmiedecke', role: 'Steuerassistent', img: 'nikolas-schmiedecke', quote: 'In meinem vielfältigen Arbeitsbereich lerne ich täglich Neues. Langeweile? Fehlanzeige!' },
   { name: 'Yevheniia Borodina', role: 'Steuerassistentin', img: 'yevheniia-borodina', quote: 'Unser Team arbeitet nicht nur zusammen, sondern fühlt sich auch wie eine zweite Familie an.' },
-  { name: 'Alper Öztürk', role: 'Steuerfachangestellter', img: 'alper-oeztuerk', quote: 'Bei einem so netten Team ist für mich jeder Tag ein Highlight.' },
 ];
 
 export interface Track {
