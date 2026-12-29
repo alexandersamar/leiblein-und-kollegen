@@ -20,5 +20,5 @@ export default defineConfig({
   compressHTML: false,
   // Entwickler-Leiste von Astro in der lokalen Vorschau ausblenden
   devToolbar: { enabled: false },
-  integrations: SITE ? [sitemap({ filter: (page) => !page.includes('/404') })] : [],
+  integrations: SITE ? [sitemap({ filter: (page) => !/\/(404|danke|leider-nicht)\b/.test(page) })] : [],
 });
