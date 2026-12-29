@@ -366,6 +366,16 @@ addEventListener('scroll', () => { window.lkScrolled = true; }, { passive: true,
   // Hosts mit display:contents (z. B. Ablauf-Spalte im gestapelten Layout) haben keine Box – dann den Eltern-Container beobachten.
   // Ob ein Host „contents“ ist, hängt von der Fensterbreite ab: beim Ändern der Breite wird für noch nicht gezeigte Gruppen neu gewählt,
   // sonst bliebe z. B. „Schritt 1“ nach dem Verkleinern des Fensters unsichtbar, bis die Seite neu geladen wird.
+  // Fotos erst einblenden, wenn sie geladen und dekodiert sind – sonst läuft die Einblendung ins Leere und das Bild springt danach hart herein
+  const whenReady = (g, fn) => {
+    const img = g.classList.contains('sr-img') && g.querySelector('img');
+    if (!img || (img.complete && img.naturalWidth)) return fn();
+    img.loading = 'eager';  // jetzt sichtbar: sofort laden, nicht auf den Lazy-Abstand warten
+    let done = false; const go = () => { if (!done) { done = true; fn(); } };
+    img.addEventListener('load', () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(go), { once: true });
+    img.addEventListener('error', go, { once: true });
+    setTimeout(go, 4000);  // Notfall: nie dauerhaft unsichtbar
+  };
   const watched = new Map(); // Gruppe → beobachtetes Element
   // Gruppen innerhalb einer Karte/eines Eintrags (z. B. Chips in der Branchenkarte) starten mit ihrer Karte – sonst steht die Karte schon da und unten fehlt noch etwas
   const targetOf = (g) => {
@@ -376,8 +386,7 @@ addEventListener('scroll', () => { window.lkScrolled = true; }, { passive: true,
     if (!e.isIntersecting) return;
     watched.forEach((t, g) => {
       if (t !== e.target) return;
-      g.classList.add('sr-in');
-      if (t !== g) t.classList.add('sr-in');
+      whenReady(g, () => { g.classList.add('sr-in'); if (t !== g) t.classList.add('sr-in'); });
       watched.delete(g);
     });
     if (![...watched.values()].includes(e.target)) io.unobserve(e.target);
@@ -392,7 +401,7 @@ addEventListener('scroll', () => { window.lkScrolled = true; }, { passive: true,
   // Beim Laden schon sichtbare Gruppen sofort zeigen, alle anderen mit dem gemeinsamen späten Auslöser
   groups.forEach((g) => {
     const t = targetOf(g), r = t.getBoundingClientRect();
-    const show = () => { g.classList.add('sr-in'); if (t !== g) t.classList.add('sr-in'); };
+    const show = () => whenReady(g, () => { g.classList.add('sr-in'); if (t !== g) t.classList.add('sr-in'); });
     if (!window.lkScrolled && r.top < innerHeight && r.bottom > 0) { if (t.closest('main > :first-child')) show(); else setTimeout(show, 700); }
     else watch(g);
   });
