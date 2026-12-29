@@ -2883,3 +2883,6 @@ a.pager__step:hover .icon:first-child:not(:last-child), a.pager__step:focus-visi
 .sel__list [role="option"]::before { content: "+"; width: 10px; font-weight: 700; color: var(--red); opacity: 0; transition: opacity .3s var(--ease); }
 .sel__list [role="option"].is-active { color: var(--red); }
 .sel__list [role="option"][aria-selected="true"]::before { opacity: 1; }
+
+/* Formular wird gesendet: Knopf gesperrt, Warte-Cursor */
+form[aria-busy="true"] [type="submit"] { cursor: progress; opacity: .6; }

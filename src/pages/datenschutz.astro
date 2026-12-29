@@ -9,12 +9,16 @@ const sections = [
   { id: 'verantwortlicher', title: 'Verantwortlicher' },
   { id: 'hosting', title: 'Hosting' },
   { id: 'aufruf', title: 'Aufruf der Website' },
+  { id: 'ssl', title: 'Verschlüsselung' },
   { id: 'kontakt', title: 'Kontaktaufnahme' },
+  { id: 'formulare', title: 'Kontakt- und Anfrageformular' },
+  { id: 'bewerbung', title: 'Bewerbungen' },
   { id: 'cookies', title: 'Cookies und Einwilligung' },
   { id: 'schriften', title: 'Schriftarten' },
   { id: 'karte', title: 'Karte (OpenStreetMap)' },
   { id: 'links', title: 'Externe Links' },
   { id: 'weitergabe', title: 'Weitergabe von Daten' },
+  { id: 'entscheidung', title: 'Keine automatisierte Entscheidung' },
   { id: 'rechte', title: 'Ihre Rechte' },
   { id: 'stand', title: 'Stand und Aktualisierung' },
 ];
@@ -41,7 +45,8 @@ const nr = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).pa
       <section id="hosting">
         <h2><span>{nr('hosting')}</span>Hosting</h2>
         <p>Diese Website wird bei der STRATO AG, Otto-Ostrowski-Straße 7, 10249 Berlin, gehostet. Beim Aufruf der Website verarbeitet der Hoster die unter „Aufruf der Website“ genannten Daten auf seinen Servern in Deutschland in unserem Auftrag.</p>
-        <p>Rechtsgrundlage ist Art. 6 Abs. 1 Satz 1 Buchst. f) DSGVO. Unser berechtigtes Interesse liegt in einer sicheren, schnellen und zuverlässigen Bereitstellung unserer Website.</p>
+        <p>Rechtsgrundlage ist Art. 6 Abs. 1 Satz 1 Buchst. f) DSGVO. Unser berechtigtes Interesse liegt in einer sicheren, schnellen und zuverlässigen Bereitstellung unserer Website. Mit STRATO haben wir einen Vertrag über Auftragsverarbeitung nach Art. 28 DSGVO geschlossen, der sicherstellt, dass Ihre Daten nur nach unseren Weisungen und unter Einhaltung der DSGVO verarbeitet werden.</p>
+        <p>Über den Server von STRATO werden auch die Nachrichten aus unseren Online-Formularen als E-Mail an unsere Kanzlei übermittelt (siehe „Kontakt- und Anfrageformular“).</p>
       </section>
 
       <section id="aufruf">
@@ -61,13 +66,53 @@ const nr = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).pa
           <li>die Sicherheit und Stabilität der Systeme zu erkennen und zu gewährleisten und</li>
           <li>die Administration der Website zu erleichtern und zu verbessern.</li>
         </ul>
-        <p>Die Verarbeitung erfolgt ausdrücklich nicht zu dem Zweck, Erkenntnisse über die Person des Besuchers der Website zu gewinnen.</p>
+        <p>Die Verarbeitung erfolgt ausdrücklich nicht zu dem Zweck, Erkenntnisse über die Person des Besuchers der Website zu gewinnen. Die Logfiles werden vom Hoster nach kurzer Zeit automatisch gelöscht; eine Zusammenführung mit anderen Datenquellen findet nicht statt.</p>
+      </section>
+
+      <section id="ssl">
+        <h2><span>{nr('ssl')}</span>SSL- bzw. TLS-Verschlüsselung</h2>
+        <p>Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte, etwa Ihrer Angaben in unseren Formularen, eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers mit „https://“ beginnt und ein Schloss-Symbol angezeigt wird. Ist die Verschlüsselung aktiv, können die Daten, die Sie an uns übermitteln, nicht von Dritten mitgelesen werden.</p>
       </section>
 
       <section id="kontakt">
         <h2><span>{nr('kontakt')}</span>Kontaktaufnahme</h2>
-        <p>Besucher können die Kanzlei per E-Mail, telefonisch oder über ein Online-Formular auf der Website kontaktieren. Um eine Antwort empfangen zu können, ist zumindest die Angabe einer gültigen E-Mail-Adresse oder Telefonnummer erforderlich. Alle weiteren Angaben kann die anfragende Person freiwillig machen.</p>
-        <p>Mit Absenden einer Nachricht über ein Formular willigt der Besucher in die Verarbeitung der übermittelten personenbezogenen Daten ein. Die Datenverarbeitung erfolgt ausschließlich zu dem Zweck der Abwicklung und Beantwortung der Anfrage. Dies geschieht auf Basis der freiwillig erteilten Einwilligung gem. Art. 6 Abs. 1 Satz 1 Buchst. a) DSGVO. Die übermittelten personenbezogenen Daten werden gelöscht, sobald die Anfrage erledigt ist und keine Gründe für eine weitere Aufbewahrung gegeben sind (z.&nbsp;B. anschließende Beauftragung unserer Kanzlei).</p>
+        <p>Besucher können die Kanzlei per E-Mail, telefonisch oder über ein Online-Formular auf der Website kontaktieren. Die dabei mitgeteilten Daten (z.&nbsp;B. Name, E-Mail-Adresse, Telefonnummer und Inhalt der Anfrage) verarbeiten wir ausschließlich, um die Anfrage zu bearbeiten und zu beantworten.</p>
+        <p>Rechtsgrundlage ist Art. 6 Abs. 1 Satz 1 Buchst. b) DSGVO, sofern die Anfrage mit der Erfüllung eines Vertrags oder der Durchführung vorvertraglicher Maßnahmen, etwa der Anbahnung eines Mandats, zusammenhängt. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der Beantwortung der an uns gerichteten Anfragen (Art. 6 Abs. 1 Satz 1 Buchst. f) DSGVO) bzw. auf Ihrer Einwilligung (Art. 6 Abs. 1 Satz 1 Buchst. a) DSGVO), soweit diese abgefragt wurde.</p>
+        <p>Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine Gründe für eine weitere Aufbewahrung gegeben sind. Kommt es zu einer Beauftragung unserer Kanzlei, gelten die gesetzlichen Aufbewahrungsfristen, insbesondere nach § 66 StBerG, § 147 AO und § 257 HGB.</p>
+      </section>
+
+      <section id="formulare">
+        <h2><span>{nr('formulare')}</span>Kontaktformular und Anfrage zum Erstgespräch</h2>
+        <p>Auf unserer Website bieten wir zwei Online-Formulare an: das Kontaktformular auf der Seite „Kontakt“ und das Formular „Erstgespräch anfragen“.</p>
+        <div class="legal-sub">
+          <h3>Welche Daten verarbeitet werden</h3>
+          <ul>
+            <li><b>Kontaktformular:</b> Vorname, Name, E-Mail-Adresse, Telefonnummer (freiwillig) und Ihre Nachricht.</li>
+            <li><b>Erstgespräch anfragen:</b> Ihre Antworten auf die Fragen zu Ihrem Unternehmen (Art der Tätigkeit, Umsatzgröße, Branche, Rechtsform, optional der Anlass Ihrer Anfrage) sowie Name, Unternehmen, E-Mail-Adresse, Telefonnummer und die gewünschte Erreichbarkeit.</li>
+          </ul>
+          <p>Pflichtfelder sind gekennzeichnet. Ohne diese Angaben können wir Ihre Anfrage nicht bearbeiten; alle weiteren Angaben sind freiwillig.</p>
+        </div>
+        <div class="legal-sub">
+          <h3>Zweck und Übermittlung</h3>
+          <p>Die Angaben dienen ausschließlich der Bearbeitung Ihrer Anfrage. Beim Formular „Erstgespräch anfragen“ nutzen wir Ihre Antworten außerdem, um vorab einzuschätzen, ob unser Leistungsangebot zu Ihrem Unternehmen passt, und um das Gespräch vorzubereiten. Führt eine Antwort dazu, dass wir Ihnen eine andere Kanzlei empfehlen, werden keinerlei Daten an uns übermittelt – die Auswahl wird nur in Ihrem Browser ausgewertet.</p>
+          <p>Nach dem Absenden werden Ihre Angaben verschlüsselt an den Server unseres Hosters STRATO übertragen und von dort als E-Mail an das Postfach unserer Kanzlei weitergeleitet. Auf dem Webserver selbst werden die Inhalte Ihrer Nachricht nicht gespeichert.</p>
+        </div>
+        <div class="legal-sub">
+          <h3>Rechtsgrundlage und Speicherdauer</h3>
+          <p>Rechtsgrundlage ist Art. 6 Abs. 1 Satz 1 Buchst. b) DSGVO (Anbahnung eines Mandats bzw. vorvertragliche Maßnahmen) sowie Ihre Einwilligung, die Sie mit dem Ankreuzen des Datenschutz-Hinweises erteilen (Art. 6 Abs. 1 Satz 1 Buchst. a) DSGVO). Die Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, z.&nbsp;B. per E-Mail an <a href={`mailto:${firm.email}`}>{firm.email}</a>. Ihre Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen oder ein Mandat zustande kommt.</p>
+        </div>
+        <div class="legal-sub">
+          <h3>Schutz vor Spam und Missbrauch</h3>
+          <p>Um unsere Formulare vor automatisierten Eingaben (Spam) zu schützen, setzen wir keine Dienste von Drittanbietern ein, sondern ausschließlich eigene Prüfungen auf unserem Server: ein für Menschen unsichtbares Kontrollfeld, eine Prüfung der Zeit zwischen dem Laden der Seite und dem Absenden sowie eine Begrenzung der Anzahl von Nachrichten pro Stunde. Für diese Begrenzung wird aus Ihrer IP-Adresse ein verschlüsselter Prüfwert (Hash) gebildet, aus dem sich die IP-Adresse nicht zurückrechnen lässt. Dieser Prüfwert wird zusammen mit dem Zeitpunkt des Absendens höchstens eine Stunde gespeichert und danach automatisch gelöscht. Es werden dabei keine Cookies gesetzt.</p>
+          <p>Rechtsgrundlage ist Art. 6 Abs. 1 Satz 1 Buchst. f) DSGVO. Unser berechtigtes Interesse liegt darin, unsere Formulare funktionsfähig zu halten und vor Missbrauch zu schützen.</p>
+        </div>
+      </section>
+
+      <section id="bewerbung">
+        <h2><span>{nr('bewerbung')}</span>Bewerbungen</h2>
+        <p>Sie können sich per E-Mail bei uns bewerben. Die Stellenanzeigen auf unserer Website verlinken zum Teil auf unser Karriereportal beim Anbieter Recruitee mit Sitz in den Niederlanden. Dabei handelt es sich um einfache Links: Daten werden an Recruitee erst übermittelt, wenn Sie den Link anklicken und das Portal aufrufen. Für eine Bewerbung über das Portal gilt ergänzend die dort hinterlegte Datenschutzerklärung.</p>
+        <p>Wir verarbeiten die Daten, die Sie uns mit Ihrer Bewerbung übermitteln (z.&nbsp;B. Kontaktdaten, Lebenslauf, Zeugnisse), ausschließlich zur Durchführung des Bewerbungsverfahrens. Rechtsgrundlage ist Art. 6 Abs. 1 Satz 1 Buchst. b) DSGVO in Verbindung mit § 26 BDSG (Anbahnung eines Beschäftigungsverhältnisses). Ihre Daten erhalten nur die Personen, die an der Entscheidung über die Stellenbesetzung beteiligt sind.</p>
+        <p>Kommt ein Arbeitsverhältnis zustande, werden die Daten zur Durchführung des Beschäftigungsverhältnisses in die Personalakte übernommen. Andernfalls löschen wir Ihre Bewerbungsunterlagen spätestens sechs Monate nach Abschluss des Bewerbungsverfahrens, damit wir uns gegen mögliche Ansprüche, etwa nach dem Allgemeinen Gleichbehandlungsgesetz (AGG), verteidigen können (Art. 6 Abs. 1 Satz 1 Buchst. f) DSGVO). Eine längere Aufbewahrung, z.&nbsp;B. für künftige Stellen, erfolgt nur mit Ihrer ausdrücklichen Einwilligung (Art. 6 Abs. 1 Satz 1 Buchst. a) DSGVO).</p>
       </section>
 
       <section id="cookies">
@@ -90,7 +135,7 @@ const nr = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).pa
 
       <section id="links">
         <h2><span>{nr('links')}</span>Externe Links und soziale Netzwerke</h2>
-        <p>Auf unserer Website verweisen wir per Link auf unsere Profile bei Facebook, Instagram, LinkedIn und XING sowie auf Google Maps für die Anfahrt (Schaltfläche „Route planen“). Es handelt sich um einfache Links, nicht um eingebundene Plugins: Beim bloßen Besuch unserer Website werden keine Daten an diese Anbieter übermittelt. Erst wenn Sie einen solchen Link anklicken, gelangen Sie auf die Seite des jeweiligen Anbieters, für dessen Datenverarbeitung ausschließlich dieser verantwortlich ist.</p>
+        <p>Auf unserer Website verweisen wir per Link auf unsere Profile bei Facebook, Instagram, LinkedIn und XING sowie auf Google Maps für die Anfahrt (Schaltfläche „Route planen“). Es handelt sich um einfache Links, nicht um eingebundene Plugins: Beim bloßen Besuch unserer Website werden keine Daten an diese Anbieter übermittelt. Dasselbe gilt für die Schaltflächen zum Teilen unserer Fachbeiträge (z.&nbsp;B. per LinkedIn, XING, Facebook oder E-Mail). Erst wenn Sie einen solchen Link anklicken, gelangen Sie auf die Seite des jeweiligen Anbieters, für dessen Datenverarbeitung ausschließlich dieser verantwortlich ist.</p>
       </section>
 
       <section id="weitergabe">
@@ -102,7 +147,12 @@ const nr = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).pa
           <li>für die Datenübermittlung nach Art. 6 Abs. 1 Satz 1 Buchst. c) DSGVO eine gesetzliche Verpflichtung besteht, und/oder</li>
           <li>dies nach Art. 6 Abs. 1 Satz 1 Buchst. b) DSGVO für die Erfüllung eines Vertragsverhältnisses mit der betroffenen Person erforderlich ist.</li>
         </ul>
-        <p>In anderen Fällen werden personenbezogene Daten nicht an Dritte weitergegeben.</p>
+        <p>In anderen Fällen werden personenbezogene Daten nicht an Dritte weitergegeben. Eine Übermittlung in Länder außerhalb der Europäischen Union bzw. des Europäischen Wirtschaftsraums findet durch uns nicht statt.</p>
+      </section>
+
+      <section id="entscheidung">
+        <h2><span>{nr('entscheidung')}</span>Keine automatisierte Entscheidungsfindung</h2>
+        <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt. Die Antworten im Formular „Erstgespräch anfragen“ dienen nur dazu, Ihnen sofort einen Hinweis zu geben, ob unser Angebot zu Ihrem Unternehmen passt; über eine Zusammenarbeit entscheiden stets Menschen in unserer Kanzlei.</p>
       </section>
 
       <section id="rechte">
@@ -175,13 +225,14 @@ const nr = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).pa
 
         <div class="legal-sub">
           <h3>Beschwerde</h3>
-          <p>Wenn Sie der Ansicht sind, dass die Verarbeitung der Sie betreffenden personenbezogenen Daten rechtswidrig ist, können Sie Beschwerde bei einer Aufsichtsbehörde für den Datenschutz einlegen, die für den Ort Ihres Aufenthaltes oder Arbeitsplatzes oder für den Ort des mutmaßlichen Verstoßes zuständig ist.</p>
+          <p>Wenn Sie der Ansicht sind, dass die Verarbeitung der Sie betreffenden personenbezogenen Daten rechtswidrig ist, können Sie Beschwerde bei einer Aufsichtsbehörde für den Datenschutz einlegen, die für den Ort Ihres Aufenthaltes oder Arbeitsplatzes oder für den Ort des mutmaßlichen Verstoßes zuständig ist. Die für unsere Kanzlei zuständige Aufsichtsbehörde ist:</p>
+          <p class="legal-address">Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)<br>Promenade 18<br>91522 Ansbach<br><a href="https://www.lda.bayern.de" target="_blank" rel="noopener">www.lda.bayern.de</a></p>
         </div>
       </section>
 
       <section id="stand">
         <h2><span>{nr('stand')}</span>Stand und Aktualisierung dieser Datenschutzerklärung</h2>
-        <p>Diese Datenschutzerklärung hat den Stand vom November 2026. Wir behalten uns vor, die Datenschutzerklärung zu gegebener Zeit zu aktualisieren, um den Datenschutz zu verbessern und/oder an geänderte Behördenpraxis oder Rechtsprechung anzupassen.</p>
+        <p>Diese Datenschutzerklärung hat den Stand vom Dezember 2026. Wir behalten uns vor, die Datenschutzerklärung zu gegebener Zeit zu aktualisieren, um den Datenschutz zu verbessern und/oder an geänderte Behördenpraxis oder Rechtsprechung anzupassen.</p>
       </section>
     </LegalDoc>
   </div>

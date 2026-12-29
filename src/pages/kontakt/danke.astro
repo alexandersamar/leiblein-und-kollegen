@@ -1,0 +1,22 @@
+---
+// Danke-Seite nach dem Kontaktformular (nicht in Suchmaschinen), gleicher Aufbau wie /anfrage/danke/
+import Base from '../../layouts/Base.astro';
+import CrumbBar from '../../components/page/CrumbBar.astro';
+import { firm, url } from '../../data/site';
+---
+<Base title="Vielen Dank für Ihre Nachricht | Leiblein + Kollegen" noindex>
+<section class="section section--paper pg-hero has-crumbs">
+  <CrumbBar items={[{ label: 'Kontakt', href: url.kontakt }, { label: 'Vielen Dank' }]} />
+  <div class="container split anf">
+    <div class="split__head">
+      <div class="d-head__top"><span class="d-eyebrow">Nachricht erhalten</span>
+      <h1 class="d-title">Vielen Dank – <em>wir melden uns.</em></h1></div>
+      <p class="lead">Ihre Nachricht ist bei uns angekommen. Wir antworten Ihnen so schnell wie möglich.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/">Zur Startseite <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a><a class="btn btn--line" href="/wissen/">Fachbeiträge lesen</a></div>
+    </div>
+    <div class="qf">
+      <div class="anf__tel anf__tel--big"><span class="anf__tel-lbl">Eilt es? Rufen Sie uns an.</span><a href={firm.phoneHref}>{firm.phone}</a><span>Mo – Do 08:00 – 17:00 · Fr 08:00 – 14:00</span></div>
+    </div>
+  </div>
+</section>
+</Base>

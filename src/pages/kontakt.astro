@@ -6,7 +6,7 @@ import PageHero from '../components/page/PageHero.astro';
 import Vertrauen from '../components/home/Vertrauen.astro';
 import Karte from '../components/page/Karte.astro';
 import FormError from '../components/FormError.astro';
-import { firm, url } from '../data/site';
+import { firm, url, formEndpoint } from '../data/site';
 ---
 <Base title="Kontakt | Leiblein + Kollegen, Steuerberater in Aschaffenburg" description="Leiblein + Kollegen, Frohsinnstraße 24, 63739 Aschaffenburg – Telefon 06021 45670-0, info@leiblein-und-kollegen.de. Mandanten-Parkplätze im Hof, Einfahrt Elisenstraße 29.">
 
@@ -58,7 +58,7 @@ import { firm, url } from '../data/site';
     </div>
     <div class="form-card reveal">
       <div class="split__head"><div class="d-head__top"><span class="d-eyebrow">Nachricht schreiben</span><h2 class="form-card__title">Für Mandanten und alle anderen Anliegen</h2></div><p>Sie möchten neu Mandant werden? Dann nutzen Sie am besten unsere <a href={url.anfrage}>Anfrage zum Erstgespräch</a>.</p></div>
-      <form class="form" method="post" action="" novalidate data-check>
+      <form class="form" method="post" novalidate data-check data-form="kontakt" data-send={formEndpoint} data-ok={url.kontaktDanke}>
         <div class="field"><label for="k-vorname">Vorname *</label><input id="k-vorname" name="vorname" autocomplete="given-name" required></div>
         <div class="field"><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="family-name" required></div>
         <div class="field"><label for="k-mail">E-Mail *</label><input id="k-mail" name="email" type="email" autocomplete="email" required></div>

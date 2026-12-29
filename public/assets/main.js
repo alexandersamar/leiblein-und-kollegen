@@ -571,16 +571,49 @@ const formCheck = (fields, box) => {
 };
 const formErrorText = (box, t) => { box.querySelector('[data-form-err-txt]').textContent = t; box.hidden = false; };
 
-// Kontaktformular: Prüfung beim Absenden, Meldung verschwindet, sobald alles stimmt (Versand wird beim Livegang angebunden)
+// Versand (Kontakt + Anfrage) an public/api/senden.php, Adresse in data-send. Ohne data-send (lokal, GitHub-Vorschau): kein Versand.
+// Spamschutz: beim Laden wird ein signierter Zeitstempel geholt und mitgeschickt (Server prüft Mindestzeit und Herkunft).
+const formSend = (form) => {
+  const url = form.dataset.send;
+  if (!url) return { send: async () => true };
+  let token = fetch(url, { cache: 'no-store', credentials: 'same-origin' }).then((r) => r.json()).then((d) => d.t).catch(() => '');
+  return {
+    send: async (box, btn) => {
+      btn.disabled = true; form.setAttribute('aria-busy', 'true');
+      try {
+        const data = new FormData(form);
+        data.set('formular', form.dataset.form);
+        data.set('t', await token);
+        const r = await fetch(url, { method: 'POST', body: data, credentials: 'same-origin' });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) return true;
+        formErrorText(box, d.fehler || 'Ihre Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.');
+      } catch {
+        formErrorText(box, 'Keine Verbindung. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.');
+      }
+      // neuer Zeitstempel für den nächsten Versuch
+      token = fetch(url, { cache: 'no-store', credentials: 'same-origin' }).then((r) => r.json()).then((d) => d.t).catch(() => '');
+      btn.disabled = false; form.removeAttribute('aria-busy');
+      return false;
+    },
+  };
+};
+
+// Kontaktformular: Prüfung beim Absenden, Meldung verschwindet, sobald alles stimmt; dann Versand und Danke-Seite
 (() => {
   document.querySelectorAll('form[data-check]').forEach((form) => {
     const box = form.querySelector('[data-form-err]');
+    const btn = form.querySelector('[type="submit"]');
     const fields = () => [...form.querySelectorAll('input, select, textarea')];
+    const sender = formSend(form);
     let tried = false;
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (btn.disabled) return;
       tried = true;
       const bad = formCheck(fields(), box);
-      if (bad) { e.preventDefault(); bad.focus(); }
+      if (bad) { bad.focus(); return; }
+      if (await sender.send(box, btn)) location.href = form.dataset.ok;
     });
     form.addEventListener('input', () => { if (tried && !box.hidden) formCheck(fields(), box); });
     form.addEventListener('change', () => { if (tried && !box.hidden) formCheck(fields(), box); });
@@ -588,7 +621,7 @@ const formErrorText = (box, t) => { box.querySelector('[data-form-err-txt]').tex
 })();
 
 // Erstgespräch: mehrstufiges Formular. Auswahl mit data-reject → Seite „Leider nicht“ (keine Daten werden übertragen).
-// Letzter Schritt: Pflichtfelder prüfen, dann Danke-Seite (Versand an E-Mail/CRM wird beim Livegang ergänzt).
+// Letzter Schritt: Pflichtfelder prüfen, per E-Mail senden (formSend), dann Danke-Seite.
 (() => {
   const form = document.querySelector('[data-qf]');
   if (!form) return;
@@ -598,6 +631,7 @@ const formErrorText = (box, t) => { box.querySelector('[data-form-err-txt]').tex
   const err = form.querySelector('[data-form-err]');
   const count = form.querySelector('[data-qf-count]');
   const bar = form.querySelector('[data-qf-progress]');
+  const sender = formSend(form);
   let i = 0;
   const show = (n) => {
     steps.forEach((s, k) => { s.hidden = k !== n; });
@@ -610,8 +644,9 @@ const formErrorText = (box, t) => { box.querySelector('[data-form-err-txt]').tex
     const top = form.getBoundingClientRect().top;
     if (top < 0) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (next.disabled) return;
     const step = steps[i];
     const radios = step.querySelectorAll('input[type="radio"]');
     if (radios.length) {
@@ -623,8 +658,7 @@ const formErrorText = (box, t) => { box.querySelector('[data-form-err-txt]').tex
     }
     const bad = formCheck([...step.querySelectorAll('input, select, textarea')], err);
     if (bad) { bad.focus(); return; }
-    // Beim Livegang: Versand an E-Mail/CRM hier – nur wenn das Honeypot-Feld „website“ leer ist (sonst Bot: nichts senden, trotzdem „Danke“)
-    location.href = form.dataset.ok;
+    if (await sender.send(err, next)) location.href = form.dataset.ok;
   });
   // Auswahl → automatisch weiter (außer im letzten Schritt)
   form.addEventListener('change', (e) => {

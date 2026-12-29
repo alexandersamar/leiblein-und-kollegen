@@ -45,10 +45,15 @@ export const url = {
   kontakt: '/kontakt/',
   anfrage: '/anfrage/',
   anfrageDanke: '/anfrage/danke/',
+  kontaktDanke: '/kontakt/danke/',
   impressum: '/impressum/',
   datenschutz: '/datenschutz/',
   barrierefreiheit: '/barrierefreiheit/',
 };
+
+// Formularversand (public/api/senden.php). Lokal (astro dev) und in der Vorschau (GitHub Pages, PREVIEW=1) gibt es kein PHP:
+// dann leer – die Formulare prüfen nur und führen ohne Versand zur Danke-Seite.
+export const formEndpoint = process.env.PREVIEW || import.meta.env.DEV ? undefined : '/api/senden.php';
 
 // Die 7 Leistungen laut Briefing – eine Liste, gleiche Namen überall (Header, mobiles Menü, Footer)
 export const services = {

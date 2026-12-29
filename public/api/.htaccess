@@ -1,0 +1,8 @@
+# Formularversand: Antworten nie zwischenspeichern, nicht indexieren
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store"
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
