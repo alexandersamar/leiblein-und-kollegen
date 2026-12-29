@@ -41,10 +41,12 @@ body { background: var(--white); }
 .section--paper, .section--light { background: var(--fresh); --red: var(--solid); --eyebrow: var(--solid); }
 .section--paper, .section--light { --on-red: var(--white); }
 /* Button-Hover auf Fresh: kräftiges Rot (Friendly Red hätte dort nur 2:1) */
-.section--paper, .section--light, .askcard, .flow__first, .header.on-fresh { --hover-red: var(--red-strong); } /* Hauptbutton dort Solid mit weißer Schrift */
+.section--paper, .section--light, .askcard, .flow__first, .header.on-fresh { --hover-red: var(--red-strong); }
+/* Hervorhebung in Überschriften (em) auf Fresh: ebenfalls kräftiges Rot statt Solid (große Schrift: 3,1:1 erfüllt AA) */
+.section--paper, .section--light, .askcard, .flow__first { --em-red: var(--red-strong); } /* Hauptbutton dort Solid mit weißer Schrift */
 /* Dunkle Sektionen mit Klasse section--paper und eigene Flächen in Fresh-Sektionen: Rot bleibt Rot */
 .section--light:has(.plus-d), #kanzlei,
-:is(.section--paper, .section--light) :is(.form-card, .final-d, .career-d, .ind-card--feature, .job, .qf, .legal-card:not(.legal-card--fresh), .legal-text, .karte__card, .dropdown, .faq-d__card, .art-cta) { --red: var(--friendly-red); --on-red: var(--solid); --hover-red: initial; }
+:is(.section--paper, .section--light) :is(.form-card, .final-d, .career-d, .ind-card--feature, .job, .qf, .legal-card:not(.legal-card--fresh), .legal-text, .karte__card, .dropdown, .faq-d__card, .art-cta) { --red: var(--friendly-red); --on-red: var(--solid); --hover-red: initial; --em-red: initial; }
 /* Fresh-Flächen auf Fresh-Sektionen → Weiß (Hervorhebung bleibt sichtbar) */
 :is(.section--paper, .section--light) :is(.faq-d__card, .legal-card--fresh, .legal-note, .legal-address, .legal-toc, .karte, .pcard__img, .stimme__av) { background: var(--white); }
 :is(.section--paper, .section--light) .legal-card--fresh { border-color: var(--white); }
@@ -138,7 +140,7 @@ body { line-height: 26px; font-weight: 300; }
 /* ==========================================================================
    Sektionsköpfe & Typografie
    ========================================================================== */
-.d-title em { font-style: normal; color: var(--red); }
+.d-title em { font-style: normal; color: var(--em-red, var(--red)); }
 .d-head { max-width: 780px; }
 .d-headrow { grid-template-columns: minmax(0, 1fr) auto; justify-content: space-between; }
 /* Zentrierte Abschnittsköpfe */
@@ -813,7 +815,7 @@ a.hiring__link .icon { width: 12px; height: 12px; }
 /* „Passt das zu Ihnen?“: Frage links, Antwort + Link rechts */
 .fit { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-60); align-items: start; }
 .fit__title { font-size: 40px; line-height: 40px; font-weight: 700; letter-spacing: -1px; }
-.fit__title em { font-style: normal; color: var(--red); }
+.fit__title em { font-style: normal; color: var(--em-red, var(--red)); }
 .fit__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-20); }
 .fit__body p { font-size: var(--t-lead); line-height: var(--t-lead-lh); font-weight: 300; color: var(--muted); }
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -2603,7 +2605,7 @@ ul.anf__steps li::before { content: "+"; letter-spacing: 0; }
 .anf__tel { color: var(--muted); }
 /* Telefon: Danke-Seite als Zeile, Anfrage-Seite groß (anf__tel--big) */
 .anf__tel a { color: var(--solid); font-weight: 700; text-decoration: none; white-space: nowrap; transition: color .3s var(--ease); }
-.anf__tel a:hover { color: var(--red); }
+.anf__tel a:hover, .anf__tel a:focus-visible { color: var(--hover-red, var(--red)); } /* auf Fresh kräftiges Rot (sonst Solid = kein sichtbarer Wechsel) */
 /* Anfrage-Seite: Überzeile + große Nummer + Zeiten unter den Schritten (Linie kommt vom letzten Schritt) */
 .anf__tel--big { display: flex; flex-direction: column; align-items: inherit; gap: var(--sp-5); }
 .anf__tel-lbl { font-size: var(--t-caps); line-height: var(--t-caps-lh); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--solid-60); }
