@@ -8,7 +8,7 @@
 /* ==========================================================================
    Grundlagen
    ========================================================================== */
-:root { /* Farben: 4 Markenfarben + Weiß */ --solid: #231e3c; --friendly-red: #e65f5a; --red: var(--friendly-red); --fresh: #96d2e1; --white: #ffffff; /* Solid Blue transparent (auf hell) */ --muted: rgba(35,30,60,.75); --solid-60: rgba(35,30,60,.6); --solid-40: rgba(35,30,60,.4); --solid-20: rgba(35,30,60,.2); --line: rgba(35,30,60,.1); --solid-5: rgba(35,30,60,.05); /* Weiß transparent (auf dunkel / Glas) */ --white-80: rgba(255,255,255,.8); --on-dark-muted: rgba(255,255,255,.7); --white-20: rgba(255,255,255,.2); --line-dark: rgba(255,255,255,.1); --white-4: rgba(255,255,255,.04); /* Schatten */ --shadow-soft: 0 10px 30px var(--solid-5), 0 2px 6px var(--solid-5); --shadow-rail: 0 8px 20px -10px rgba(35,30,60,.25); /* Abstände */ --sp-5: 5px; --sp-10: 10px; --sp-20: 20px; --sp-30: 30px; --sp-40: 40px; --sp-60: 60px; --sp-120: 120px; --font: "Brix Sans", Arial, sans-serif; --gutter: clamp(16px, 4vw, 40px); --header-h: 84px; }
+:root { /* Farben: 4 Markenfarben + Weiß */ --solid: #231e3c; --friendly-red: #e65f5a; --red-strong: #c63b36; --red: var(--friendly-red); --fresh: #96d2e1; --white: #ffffff; /* Solid Blue transparent (auf hell) */ --muted: rgba(35,30,60,.75); --solid-60: rgba(35,30,60,.6); --solid-40: rgba(35,30,60,.4); --solid-20: rgba(35,30,60,.2); --line: rgba(35,30,60,.1); --solid-5: rgba(35,30,60,.05); /* Weiß transparent (auf dunkel / Glas) */ --white-80: rgba(255,255,255,.8); --on-dark-muted: rgba(255,255,255,.7); --white-20: rgba(255,255,255,.2); --line-dark: rgba(255,255,255,.1); --white-4: rgba(255,255,255,.04); /* Schatten */ --shadow-soft: 0 10px 30px var(--solid-5), 0 2px 6px var(--solid-5); --shadow-rail: 0 8px 20px -10px rgba(35,30,60,.25); /* Abstände */ --sp-5: 5px; --sp-10: 10px; --sp-20: 20px; --sp-30: 30px; --sp-40: 40px; --sp-60: 60px; --sp-120: 120px; --font: "Brix Sans", Arial, sans-serif; --gutter: clamp(16px, 4vw, 40px); --header-h: 84px; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -39,10 +39,12 @@ body { background: var(--white); }
 /* Helle Sektionen: Vollfläche Fresh (wie bisherige Kanzlei-Website). Rot hat auf Fresh zu wenig Kontrast →
    in diesen Sektionen übernimmt Solid die Akzentrolle (Titel-em, Marker, Linien, Hauptbutton). */
 .section--paper, .section--light { background: var(--fresh); --red: var(--solid); --eyebrow: var(--solid); }
-.section--paper, .section--light { --on-red: var(--white); } /* Hauptbutton dort Solid mit weißer Schrift */
+.section--paper, .section--light { --on-red: var(--white); }
+/* Button-Hover auf Fresh: kräftiges Rot (Friendly Red hätte dort nur 2:1) */
+.section--paper, .section--light, .askcard, .flow__first, .header.on-fresh { --hover-red: var(--red-strong); } /* Hauptbutton dort Solid mit weißer Schrift */
 /* Dunkle Sektionen mit Klasse section--paper und eigene Flächen in Fresh-Sektionen: Rot bleibt Rot */
 .section--light:has(.plus-d), #kanzlei,
-:is(.section--paper, .section--light) :is(.form-card, .final-d, .career-d, .ind-card--feature, .job, .qf, .legal-card:not(.legal-card--fresh), .legal-text, .karte__card, .dropdown, .faq-d__card, .art-cta) { --red: var(--friendly-red); --on-red: var(--solid); }
+:is(.section--paper, .section--light) :is(.form-card, .final-d, .career-d, .ind-card--feature, .job, .qf, .legal-card:not(.legal-card--fresh), .legal-text, .karte__card, .dropdown, .faq-d__card, .art-cta) { --red: var(--friendly-red); --on-red: var(--solid); --hover-red: initial; }
 /* Fresh-Flächen auf Fresh-Sektionen → Weiß (Hervorhebung bleibt sichtbar) */
 :is(.section--paper, .section--light) :is(.faq-d__card, .legal-card--fresh, .legal-note, .legal-address, .legal-toc, .karte, .pcard__img, .stimme__av) { background: var(--white); }
 :is(.section--paper, .section--light) .legal-card--fresh { border-color: var(--white); }
@@ -257,13 +259,13 @@ body { line-height: 26px; font-weight: 300; }
 /* Buttons wie auf der bisherigen Kanzlei-Website: eckig, gefüllt, Rahmen 2px in der Füllfarbe.
    Hover: Füllung weg, nur Kontur (Text in der Rahmenfarbe). Farbe je Button/Kontext nur über --bc (Rahmen/Fläche) und --bt (Text). */
 .btn { --bc: var(--solid); --bt: var(--white); border: 2px solid var(--bc); background: var(--bc); color: var(--bt); }
-.btn:hover, .btn:focus-visible { background: transparent; color: var(--bc); }
+.btn:hover, .btn:focus-visible { background: transparent; color: var(--hover-red, var(--bc)); border-color: var(--hover-red, var(--bc)); }
 .btn .icon { transition: transform .35s cubic-bezier(.22,1,.36,1); }
 /* Kein Flackern: Text und Fläche dürfen nicht gleichzeitig ineinander überblenden (sonst ist der Text mittendrin unsichtbar).
    Die Roll-Kopien haben feste Farben: oben die Ruhefarbe (--t0), die einrollende Kopie schon die Hover-Farbe (--t1); nur die Fläche blendet. */
-.btn { --t0: var(--bt); --t1: var(--bc); }
-.btn--line, .btn--white { --t0: var(--bc); --t1: var(--bh, var(--red)); }
-.header .btn--dark.btn--sm { --t1: var(--red); }
+.btn { --t0: var(--bt); --t1: var(--hover-red, var(--bc)); }
+.btn--line, .btn--white { --t0: var(--bc); --t1: var(--hover-red, var(--bh, var(--red))); }
+.header .btn--dark.btn--sm { --t1: var(--hover-red, var(--red)); }
 .btn .roll > span:first-child { color: var(--t0); }
 .btn .roll > span:last-child { color: var(--t1); }
 .btn:hover .icon--arrow { transform: translateX(4px); }
@@ -271,7 +273,7 @@ body { line-height: 26px; font-weight: 300; }
 .btn--primary { --bc: var(--red); --bt: var(--on-red, var(--solid)); }
 /* Zweitrangig (Kontur, z. B. Telefon): Kontur 2px, beim Hover nur Farbwechsel */
 .btn--line, .btn--white { --bc: var(--solid); --bt: var(--white); background: transparent; color: var(--bc); }
-.btn--line:hover, .btn--line:focus-visible, .btn--white:hover, .btn--white:focus-visible { background: transparent; color: var(--bh, var(--red)); border-color: var(--bh, var(--red)); } /* Hover: nur Farbwechsel (Rot), keine Füllung */
+.btn--line:hover, .btn--line:focus-visible, .btn--white:hover, .btn--white:focus-visible { background: transparent; color: var(--hover-red, var(--bh, var(--red))); border-color: var(--hover-red, var(--bh, var(--red))); } /* Hover: nur Farbwechsel (Rot), keine Füllung */
 .final-d .btn { --bh: var(--white); } /* auf Rot: Hover in Weiß */
 /* Pfeile ohne Kreise (G) */
 .arrow-dot, .job .arrow-dot { color: var(--red); }
@@ -449,14 +451,13 @@ a.hiring__link .icon { width: 12px; height: 12px; }
 .header.on-fresh .btn--dark.btn--sm { --bc: var(--solid); --bt: var(--white); } /* über Fresh-Sektionen (main.js) */
 /* Über Fresh (Hero der Unterseiten, Fresh-Sektionen): Friendly Red hat dort nur 2:1 Kontrast → kräftigeres Rot #c63b36 (3,1:1)
    für Logo und rote Nav-Hervorhebung (aktiv + Hover). Logo: zweites Bild, per Klasse on-fresh (main.js) eingeblendet. */
-.header { --red-strong: #c63b36; }
 .header__logo { position: relative; }
 .header__logo-fresh { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s var(--ease), height .4s var(--ease); }
 .header.on-fresh .header__logo-fresh { opacity: 1; }
 .header.on-fresh .header__logo > img:not(.header__logo-fresh) { opacity: 0; }
 .header.on-fresh .nav__item.is-current .nav__link, .header.on-fresh .nav__item:hover .nav__link, .header.on-fresh .nav__item:has(:focus-visible) .nav__link, .header.on-fresh .nav__link:hover { color: var(--red-strong); }
 .header.on-fresh .nav__link::after { background: var(--red-strong); }
-.header .btn--dark.btn--sm:hover, .header .btn--dark.btn--sm:focus-visible { border-color: var(--red); color: var(--red); } /* Hover: Kontur in Rot */
+.header .btn--dark.btn--sm:hover, .header .btn--dark.btn--sm:focus-visible { border-color: var(--hover-red, var(--red)); color: var(--hover-red, var(--red)); } /* Hover: Kontur in Rot */
 /* Menüpunkte: Innenabstand 10 15, Höhe nach Inhalt; Kopfzeile: 20 oben/unten, fixiert 10 (weicher Übergang) */
 .nav__link, .header.is-scrolled .nav__link { padding: var(--sp-10) 15px; }
 .header__inner { padding: var(--sp-20) 0; transition: padding .4s var(--ease); }
