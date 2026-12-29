@@ -447,6 +447,15 @@ a.hiring__link .icon { width: 12px; height: 12px; }
 .header, .header.is-scrolled { -webkit-backdrop-filter: none; }
 .header .btn--dark.btn--sm { --bc: var(--fresh); --bt: var(--solid); }
 .header.on-fresh .btn--dark.btn--sm { --bc: var(--solid); --bt: var(--white); } /* über Fresh-Sektionen (main.js) */
+/* Über Fresh (Hero der Unterseiten, Fresh-Sektionen): Friendly Red hat dort nur 2:1 Kontrast → kräftigeres Rot #c63b36 (3,1:1)
+   für Logo und rote Nav-Hervorhebung (aktiv + Hover). Logo: zweites Bild, per Klasse on-fresh (main.js) eingeblendet. */
+.header { --red-strong: #c63b36; }
+.header__logo { position: relative; }
+.header__logo-fresh { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s var(--ease), height .4s var(--ease); }
+.header.on-fresh .header__logo-fresh { opacity: 1; }
+.header.on-fresh .header__logo > img:not(.header__logo-fresh) { opacity: 0; }
+.header.on-fresh .nav__item.is-current .nav__link, .header.on-fresh .nav__item:hover .nav__link, .header.on-fresh .nav__item:has(:focus-visible) .nav__link, .header.on-fresh .nav__link:hover { color: var(--red-strong); }
+.header.on-fresh .nav__link::after { background: var(--red-strong); }
 .header .btn--dark.btn--sm:hover, .header .btn--dark.btn--sm:focus-visible { border-color: var(--red); color: var(--red); } /* Hover: Kontur in Rot */
 /* Menüpunkte: Innenabstand 10 15, Höhe nach Inhalt; Kopfzeile: 20 oben/unten, fixiert 10 (weicher Übergang) */
 .nav__link, .header.is-scrolled .nav__link { padding: var(--sp-10) 15px; }
@@ -924,10 +933,16 @@ a.hiring__link .icon { width: 12px; height: 12px; }
 .pillar-d li a:hover .arrow-dot .icon, .pillar-d li a:focus-visible .arrow-dot .icon { transform: rotate(-45deg); }
 /* Hover einheitlich (Leistungen, Das Plus, Ablauf): rote Linie 1px fährt oben ein (liegt genau auf der 1px-Trennlinie).
    Hervorhebung davon klar getrennt: ruhige Fresh-Fläche ohne Bewegung (Beratung, 20+, Schritt 1). */
-:is(.pillar-d, .plus-d__item, .flow li) { position: relative; transition: background-color .3s var(--ease), color .3s var(--ease); }
+:is(.pillar-d, .plus-d__item, .flow li) { position: relative; transition: opacity .9s var(--ease), transform .9s var(--ease), background-color .3s var(--ease), color .3s var(--ease); } /* opacity/transform mit drin: sonst überschreibt diese Regel (stärkerer Selektor) das weiche Einblenden von .stagger > * und die Karten springen */
 :is(.pillar-d, .plus-d__item, .flow li)::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); pointer-events: none; }
 :is(.pillar-d, .plus-d__item, .flow li):hover::before { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { :is(.pillar-d, .plus-d__item, .flow li)::before { transition: none; } }
+/* Gleiche Hover-Linie für Listen der Unterseiten (Zielgruppen, Leistungsübersicht, Kontakt-Tabelle) – nur bei Interaktion.
+   Eigene Regel mit :where(): sonst hebt „.ctab > div“ die Spezifität von :is() an und überschreibt die Einblend-Transition (.sr) der Karten. */
+:where(.aud__item, .pidx__row, .ctab > div) { position: relative; }
+:where(.aud__item, .pidx__row, .ctab > div)::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); pointer-events: none; }
+:where(.aud__item, .pidx__row, .ctab > div):hover::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { :where(.aud__item, .pidx__row, .ctab > div)::before { transition: none; } }
 .pillar-d--main, .plus-d__item:first-child { background: var(--fresh); color: var(--solid); border-top-color: transparent; }
 .pillar-d--main :is(h3, p, .pillar-d__num, .ind-card__tag, .pillar-d__more, li a, .arrow-dot), .plus-d__item:first-child :is(h3, p, .plus-d__big i) { color: var(--solid); }
 .pillar-d--main li a { border-color: var(--line); }
@@ -1556,6 +1571,8 @@ a.footer__ci:hover, a.footer__ci:hover .icon { color: var(--red); }
 .reveal.sr-host { opacity: 1; transform: none !important; }
 /* Texte nie abschneiden: Masken der Zeilen-Animation und Roll-Fenster mit seitlichem Überstand für Glyphen-Überhänge */
 .lw { padding-left: 6px !important; padding-right: 6px !important; margin-left: -6px !important; margin-right: -6px !important; }
+/* Oben genug Luft für Umlaut-Punkte (Ä Ö Ü) über Versalien – die Maske clippt sonst die Pünktchen; Einblendung kommt von unten, oben darf großzügig sein */
+.lw { padding-top: .32em !important; margin-top: -.32em !important; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
@@ -1565,6 +1582,7 @@ a.footer__ci:hover, a.footer__ci:hover .icon { color: var(--red); }
    ========================================================================== */
 /* Karten: Schatten statt Rahmen, große Radien, „Hüpf“-Hover (-7px) */
 .ind-card, .pillar-d, .post, .job, .faq-d__card { transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.faq-d__card.sr { transition: opacity .7s var(--ease), transform .8s var(--ease), box-shadow .3s var(--ease); } /* Einblenden (.sr) nicht durch die Hover-Transition oben verlieren */
 .ind-card .ph img, .post, .founder-d .ph img { transition: transform .8s var(--ease); }
 
 /* ==========================================================================
@@ -2431,7 +2449,6 @@ main .sr-host.sr-in .col-head :is(> .lead, .d-head__top > .d-eyebrow, > .d-eyebr
 .aud--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-30); }
 .aud--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-30); }
 .aud__item { display: flex; flex-direction: column; gap: var(--sp-10); padding-top: var(--sp-20); border-top: 1px solid var(--line); }
-.aud__item:first-child { border-top-color: var(--red); }
 .aud__num { font-size: var(--t-caps); line-height: var(--t-caps-lh); font-weight: 700; letter-spacing: 2px; color: var(--red); }
 .aud__item h3 { font-size: var(--t-h5); line-height: var(--t-h5-lh); font-weight: 700; }
 .aud__item p { color: var(--muted); }
@@ -2474,7 +2491,6 @@ main .sr-host.sr-in .col-head :is(> .lead, .d-head__top > .d-eyebrow, > .d-eyebr
 /* Leistungs-Verzeichnis */
 .pidx { display: flex; flex-direction: column; }
 .pidx__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-60); padding-block: var(--sp-40); border-top: 1px solid var(--line); }
-.pidx__row:first-child { border-top-color: var(--red); }
 .pidx__row:last-child { border-bottom: 1px solid var(--line); }
 .pidx__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-10); }
 .pidx__num { font-size: var(--t-caps); line-height: var(--t-caps-lh); font-weight: 700; letter-spacing: 2px; color: var(--red); }
@@ -2493,7 +2509,6 @@ main .sr-host.sr-in .col-head :is(> .lead, .d-head__top > .d-eyebrow, > .d-eyebr
 /* Kontakt: Tabelle auf Linien */
 .ctab { margin: 0; display: flex; flex-direction: column; }
 .ctab > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-20); padding-block: var(--sp-20); border-top: 1px solid var(--line); }
-.ctab > div:first-child { border-top-color: var(--red); }
 .ctab > div:last-child { border-bottom: 1px solid var(--line); }
 .ctab dt { font-size: var(--t-caps); line-height: var(--t-h4-lh); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--solid-60); }
 .ctab dd { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-10); }

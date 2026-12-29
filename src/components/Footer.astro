@@ -1,6 +1,6 @@
 ---
 import { firm, url, socials, footerLeistungen, footerKanzlei, footerLegal } from '../data/site';
-const year = new Date().getFullYear();
+const year = Math.max(2027, new Date().getFullYear()); // Copyright ab Launch 2027, danach automatisch aktuell
 ---
 <!-- ====================== Footer ====================== -->
 <footer class="footer">
