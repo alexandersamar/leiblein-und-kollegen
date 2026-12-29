@@ -5,9 +5,9 @@ import CrumbBar from '../../components/page/CrumbBar.astro';
 import { firm, url } from '../../data/site';
 ---
 <Base title="Vielen Dank für Ihre Nachricht | Leiblein + Kollegen" noindex>
-<section class="section section--paper pg-hero has-crumbs">
+<section class="section section--paper pg-hero has-crumbs pg-hero--fill">
   <CrumbBar items={[{ label: 'Kontakt', href: url.kontakt }, { label: 'Vielen Dank' }]} />
-  <div class="container split anf">
+  <div class="container split anf anf--thanks">
     <div class="split__head">
       <div class="d-head__top"><span class="d-eyebrow">Nachricht erhalten</span>
       <h1 class="d-title">Vielen Dank – <em>wir melden uns.</em></h1></div>
@@ -16,6 +16,7 @@ import { firm, url } from '../../data/site';
     </div>
     <div class="qf">
       <div class="anf__tel anf__tel--big"><span class="anf__tel-lbl">Eilt es? Rufen Sie uns an.</span><a href={firm.phoneHref}>{firm.phone}</a><span>Mo – Do 08:00 – 17:00 · Fr 08:00 – 14:00</span></div>
+      <div class="anf__tel anf__tel--big anf__tel--mail"><span class="anf__tel-lbl">Oder per E-Mail</span><a href={`mailto:${firm.email}`}>{firm.email}</a></div>
     </div>
   </div>
 </section>

@@ -2886,3 +2886,14 @@ a.pager__step:hover .icon:first-child:not(:last-child), a.pager__step:focus-visi
 
 /* Formular wird gesendet: Knopf gesperrt, Warte-Cursor */
 form[aria-busy="true"] [type="submit"] { cursor: progress; opacity: .6; }
+
+/* Danke-Seiten: Bereich füllt den Bildschirm (kein Footer-Anschnitt mitten im Bild), Inhalt mittig;
+   Kontakt-Danke: Karte rechts so hoch wie der Text links, Inhalt darin mittig */
+.pg-hero--fill { --tb: 41px; min-height: calc(100svh - var(--tb)); }
+@media (max-width: 1279px) { .pg-hero--fill { --tb: 37px; } }
+@media (max-width: 767px) { .pg-hero--fill { --tb: -4px; } } /* Topbar ausgeblendet, Bereich beginnt 4px über dem Rand */
+.pg-hero--fill > .container { flex: 1 1 auto; align-content: center; }
+.anf--thanks { align-items: stretch; }
+.anf--thanks > .qf { justify-content: center; }
+.anf__tel--mail { padding-top: var(--sp-30); border-top: 1px solid var(--line); }
+.anf__tel--mail a { font-size: var(--t-h5); line-height: var(--t-h5-lh); white-space: normal; overflow-wrap: anywhere; }
